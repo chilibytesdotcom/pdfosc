@@ -18,8 +18,10 @@ With PDFOSC, you can:
 - Use the common presentation shortcuts
 - Show thumbnails, and zoom the page
 - Go fullscreen on one monitor, or open a borderless projector on a second monitor
-- Use a presenter view (current page and next page) on the main display
-- Preview a page with Cue, and skip hidden pages
+- Operator on a second screen: this window keeps the controls, the projector shows the live page
+- Presenter on a second screen: this window shows the current page and the next page
+- Cue, under Operator: a thumbnail click prepares a page here, Enter sends it
+- Skip hidden pages. Next and previous pass over them. The counter stays the real PDF number
 - Switch the theme, and check for a newer release without installing it from inside the app
 
 Downloads: [Releases](https://github.com/chilibytesdotcom/pdfosc/releases) · guide: [HELP.MD](HELP.MD)

@@ -93,17 +93,17 @@ Keyboard shortcuts are ignored while the OSC settings, Help, About, or Check Upd
 
 | Setup | What you see |
 |-------|----------------|
-| **One screen** | The main window goes fullscreen and shows the page only. No choice under **Config → Mode** (Operator, Cue or Presenter) changes this path |
-| **Second screen, Operator** | A borderless **PDFOSC — Projector** window opens on the other display. The main window stays a normal window so you can run the show |
-| **Second screen, Presenter** | The preference is **Config → Mode → Presenter** and it is remembered. The projector still shows the current page only. The main window becomes a borderless console that covers the main display (never system fullscreen). It shows the current page and the next page, with `current / total` above. After the last visible page the next slot reads “No more pages” |
+| **One screen** | The main window goes fullscreen and shows the page only. OSC and keys still move the page. **Config → Mode** is saved and waits for a second screen |
+| **Second screen, Operator** | Default. A borderless **PDFOSC — Projector** window opens on the other display and shows the live page. This window keeps the controls and stays a normal window for as long as the projector exists. A thumbnail click sends that page to the projector |
+| **Second screen, Presenter** | The preference is **Config → Mode → Presenter** and it is remembered. The projector still shows the current page only. The main window becomes a borderless console that covers the main display (never system fullscreen). It shows the current page and the next page, with `current / total` above. Next is the next visible page. On the last visible page the next slot reads **No more pages** |
 
 A mirrored display is not a second screen: with a mirror, PDFOSC uses the one-screen path. The menus are off while a show runs.
 
 | Control | Behavior |
 |---------|----------|
-| **Cue** | Under Operator, on a dual screen. The window stays the Operator window. A thumbnail click previews a page on this screen. Enter puts that page on the projector. While the page here is not the page on air, a blue edge runs round this window's page area. Cue acts only while the projector is open: with it closed, a thumbnail click goes live. The check is greyed out while Presenter is selected, and the stored value stays |
-| **Hide Pages** | The button beside Thumbnails. It is red while on. On, next and previous skip hidden pages. A hidden thumbnail is dimmed and its number is faded. With Hide Pages on, right-click a thumbnail → **Hide page** / **Show page**. A typed number, Home and End still reach a hidden page. The counter stays the real PDF number. Turning it off shows every page and leaves the saved data in place |
-| **Thumbnails** | They follow the page on air. After you scroll the list, it returns to the current page about 3 seconds after you stop |
+| **Cue** | The check under **Operator**. It applies with the projector open; with the projector closed, a thumbnail click goes live. A thumbnail click prepares that page on this window and does not send it. While the page here is not the page on air, a blue edge runs round this window's page area. Enter puts it on the projector. A second click on that page, or a click on the page on air, clears the preparation. Arrows, Space, Home, End, and OSC move only the page on air. The check is disabled while Presenter is selected, and the stored value stays |
+| **Hidden pages** | The button beside Thumbnails. It is red while on. On, next and previous skip hidden pages, and a right-click on a thumbnail hides or shows that page (**Hide page** / **Show page**). A hidden thumbnail is dimmed and its number is faded. The counter stays the real PDF number. Home, End, and a typed number still land on a hidden page. Turning the button off shows every page and leaves the saved list in place |
+| **Thumbnails** | They follow the page on air. After you scroll the list, it returns about 3 seconds after you stop. With Cue off, the current page has a gray frame. With Cue on during the show, red is the page on air and blue is the page prepared on this window |
 
 ---
 
@@ -119,10 +119,10 @@ Default listen port: UDP `55550`.
 
 | Address | Action |
 |---------|--------|
-| `/pdfosc/next` | Next page |
-| `/pdfosc/prev` | Previous page |
-| `/pdfosc/firstpage` | First page |
-| `/pdfosc/lastpage` | Last page |
+| `/pdfosc/next` | Next visible page. Hidden pages are skipped |
+| `/pdfosc/prev` | Previous visible page. Hidden pages are skipped |
+| `/pdfosc/firstpage` | First page, hidden or not |
+| `/pdfosc/lastpage` | Last page, hidden or not |
 | `/pdfosc/presentation` | Enter presentation, if a PDF is open. Does nothing if a show is running; resends state (`current, total, 3`) |
 | `/pdfosc/exitpresentation` | Leave presentation. With no show running, resends the reset (`0, 0, 1`) |
 | `/pdfosc/version` | The app replies `/pdfosc/version <string>` to the sender's address and port, not to the output target |
@@ -156,7 +156,7 @@ Sent to the output target, default `127.0.0.1:55551`. UDP can drop packets. They
 | Row | What it does |
 |-----|----------------|
 | **Theme: Dark** or **Theme: Light** | The theme that is on. Click to flip. With no settings file the theme is light |
-| **Mode** | **Operator** or **Presenter**. Operator is the window with the controls. Presenter, with a second monitor, shows the current page and the next page |
+| **Mode** | **Operator** or **Presenter**. Operator is the window with the controls. Presenter, with a second monitor, shows the current page and the next page. One screen keeps the choice and does not apply it |
 | **Cue** | Under Operator. See Presentation above |
 | **Clear Data → Clear this data** | Deletes the saved hidden-page data for the open file |
 | **Clear All Data** | Deletes it for every opened file, including this one. The Hide Pages switch stays as it is |
