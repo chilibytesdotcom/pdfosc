@@ -1,0 +1,29 @@
+# Rebuild chilibytes.com when a PDFOSC release goes public, so the download
+# page shows the new version and its files (the site reads them at build time).
+#
+# Setup (once): Cloudflare dashboard → Workers & Pages → chilibytes-website →
+# Settings → Builds → Deploy hooks → add one for the production branch, then
+# store its URL in this repo as the Actions secret CLOUDFLARE_PAGES_DEPLOY_HOOK.
+name: Rebuild website
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy-hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Secret CLOUDFLARE_PAGES_DEPLOY_HOOK is not set"
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Website rebuild requested"

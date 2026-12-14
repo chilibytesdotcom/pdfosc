@@ -5,7 +5,7 @@
 <img src="public/PDFOSC_Logo.png" width="100" alt="PDFOSC Logo" align="left"/>
 
 </br>
-This guide is for PDFOSC <b>version 3.0.0</b>, the native PDF viewer with Open Sound Control.</br>
+This guide is for <b>PDFOSC 3.1.0</b>, the native PDF viewer with Open Sound Control.</br>
 Use it for a live show, a class, or an installation.</br>
 Version 1 was an Electron app with PDF.js. The OSC addresses below are the same ones.</br>
 Downloads: <a href="https://github.com/chilibytesdotcom/pdfosc/releases">Releases</a>.
@@ -19,19 +19,26 @@ Downloads: <a href="https://github.com/chilibytesdotcom/pdfosc/releases">Release
 
 ### System requirements
 
-- Windows 10 or later, macOS 13 or later (Apple Silicon and Intel), or a recent Linux desktop
-- A local network or loopback, if you use OSC
+- Windows 10 or later (x64), macOS 13 or later (Apple Silicon and Intel), or Linux x64 with glibc 2.35 or later (for example Ubuntu 22.04 or later). On Linux, File → Open uses the desktop's file chooser through xdg-desktop-portal (standard on Ubuntu 22.04+ desktops); drag-and-drop and a path on the command line work without it
+- A graphics driver that works with the GPU: PDFOSC draws through wgpu
+- A local network, or the same machine (`127.0.0.1`), if you use OSC
 - An OSC controller. The Companion module is in stable: [companion-module-chilibytes-pdfosc](https://github.com/bitfocus/companion-module-chilibytes-pdfosc). In Companion, add a connection and search for “PDFOSC”.
 
 ### Installation and first launch
 
-1. **Download** the [latest release](https://github.com/chilibytesdotcom/pdfosc/releases) for your machine
-2. **Launch** PDFOSC
-3. **Open** a PDF
+Download the [latest release](https://github.com/chilibytesdotcom/pdfosc/releases) for your machine. There is no installer.
 
-A launch with no file shows a short welcome, then an empty canvas. You can also pass a `.pdf` path as the first argument (“Open with”).
+| Download | Install |
+|----------|---------|
+| **`PDFOSC.dmg`** (macOS) | Open it and drag PDFOSC to Applications. On the first launch, allow it in **System Settings → Privacy & Security** |
+| **`PDFOSC-windows-x64.zip`** (Windows) | Extract it and run `pdfosc.exe` |
+| **`PDFOSC-linux-x64.tar.gz`** (Linux) | Extract it and run `./pdfosc`. Keep `libpdfium.so` beside it |
 
-**Note:** Password-protected PDFs are refused with “Password-protected PDF: remove the protection before using it.” On macOS, AppleDouble names (`._….pdf`) are hidden in the open panel and are not opened from the command line either.
+Then **launch** PDFOSC and **open** a PDF.
+
+A launch with no file shows a short welcome, then an empty canvas. You can also pass a `.pdf` path on the command line (“Open with”). On macOS, a double-click on a PDF in Finder opens it too.
+
+**Note:** Password-protected PDFs are refused with “Password-protected PDF: remove the protection before using it.” On macOS, AppleDouble names (`._….pdf`) are hidden in the open panel and are not opened from the command line either. A PDF that fails to open closes the current one and stops a running show.
 
 ### Opening PDF files
 
@@ -46,6 +53,8 @@ A launch with no file shows a short welcome, then an empty canvas. You can also 
 
 ## Keyboard navigation
 
+Keyboard shortcuts are ignored while the OSC settings, Help, About, or Check Update is open.
+
 ### Basic navigation
 
 | Key | Action |
@@ -57,7 +66,7 @@ A launch with no file shows a short welcome, then an empty canvas. You can also 
 | **↑** / **↓** | Previous page / next page |
 | **Home** | First page |
 | **End** | Last page |
-| **Digits + Enter** | Jump to that page. Ignored while OSC Config, Help, About, or Check Update is open |
+| **Digits + Enter** | Jump to that page. Typed digits are dropped after 2 seconds without a key |
 
 ### Advanced
 
@@ -65,8 +74,8 @@ A launch with no file shows a short welcome, then an empty canvas. You can also 
 |-----|--------|
 | **Ctrl/Cmd + ↑** | First page |
 | **Ctrl/Cmd + ↓** | Last page |
-| **+** / **=** | Zoom in, 10% steps. Off during single-screen presentation and in the presenter view |
-| **-** | Zoom out, same limit |
+| **+** / **=** | Zoom in, 10% steps, up to 400%. Off during single-screen presentation and in the presenter view |
+| **-** | Zoom out, down to 10% |
 | **O** / **Ctrl/Cmd+O** | Open a PDF |
 | **H** | Help |
 | **Ctrl/Cmd+Q** | Quit |
@@ -75,25 +84,25 @@ A launch with no file shows a short welcome, then an empty canvas. You can also 
 
 | Key | Action |
 |-----|--------|
-| **P** or **Ctrl/Cmd+L** | Enter presentation. **P** also leaves single-screen presentation |
+| **P** or **Ctrl/Cmd+L** | Enter presentation. While a show runs, they leave it: single-screen or projector, from the main window or the projector |
 | **Esc** | Leave single-screen presentation, close the projector, or close a modal |
 
 ---
 
 ## Presentation
 
-| Setup | Behavior |
+| Setup | What you see |
 |-------|----------------|
-| **One screen** | The main window goes fullscreen and shows the page only. **Config → Mode → Presenter/Operator** does not change this path |
-| **Second screen, Presenter off** | A borderless **PDFOSC — Projector** window opens on the other display. The main window stays windowed so you can run the show |
-| **Second screen, Presenter on** | The preference is **Config → Mode → Presenter** and it is remembered. The projector still shows the current page only. The main display shows the current page and the next page, with `current / total` above. On the last page the next slot is empty |
+| **One screen** | The main window goes fullscreen and shows the page only. No choice under **Config → Mode** (Operator, Cue or Presenter) changes this path |
+| **Second screen, Operator** | A borderless **PDFOSC — Projector** window opens on the other display. The main window stays a normal window so you can run the show |
+| **Second screen, Presenter** | The preference is **Config → Mode → Presenter** and it is remembered. The projector still shows the current page only. The main window becomes a borderless console that covers the main display (never system fullscreen). It shows the current page and the next page, with `current / total` above. After the last visible page the next slot reads “No more pages” |
 
-The main window stays a normal window for as long as the projector exists.
+A mirrored display is not a second screen: with a mirror, PDFOSC uses the one-screen path. The menus are off while a show runs.
 
 | Control | Behavior |
 |---------|----------|
-| **Cue** | Under Operator, on a dual screen. The window stays the Operator window. A thumbnail click previews a page on this screen. Enter puts that page on the projector. The check is off while Presenter is selected, and the stored value stays |
-| **Hidden pages** | The button beside Thumbnails. On, next and previous skip hidden pages, and a right-click on a thumbnail hides or shows that page. The counter stays the real PDF number. Turning it off shows every page and leaves the saved data in place |
+| **Cue** | Under Operator, on a dual screen. The window stays the Operator window. A thumbnail click previews a page on this screen. Enter puts that page on the projector. While the page here is not the page on air, a blue edge runs round this window's page area. Cue acts only while the projector is open: with it closed, a thumbnail click goes live. The check is greyed out while Presenter is selected, and the stored value stays |
+| **Hide Pages** | The button beside Thumbnails. It is red while on. On, next and previous skip hidden pages. A hidden thumbnail is dimmed and its number is faded. With Hide Pages on, right-click a thumbnail → **Hide page** / **Show page**. A typed number, Home and End still reach a hidden page. The counter stays the real PDF number. Turning it off shows every page and leaves the saved data in place |
 | **Thumbnails** | They follow the page on air. After you scroll the list, it returns to the current page about 3 seconds after you stop |
 
 ---
@@ -102,9 +111,11 @@ The main window stays a normal window for as long as the projector exists.
 
 The listener binds `0.0.0.0`. Any device that can reach the machine can send a command. There is no password. Use a dedicated show network or a firewall when the LAN is not yours alone.
 
-**Press only:** a command runs when the message has no arguments, or when the first argument is a press (an integer or float greater than 0, or `true`). `0` and `false` (button release) are ignored, so a press-and-release controller advances one page.
+**Press only:** a command runs when the message has no arguments, or when the first argument is a press: a number greater than 0, or `true`. `0`, negative numbers and `false` (button release) are ignored, so a press-and-release controller advances one page. Any other argument type counts as a press. Bundles are accepted.
 
 ### Commands
+
+Default listen port: UDP `55550`.
 
 | Address | Action |
 |---------|--------|
@@ -112,46 +123,62 @@ The listener binds `0.0.0.0`. Any device that can reach the machine can send a c
 | `/pdfosc/prev` | Previous page |
 | `/pdfosc/firstpage` | First page |
 | `/pdfosc/lastpage` | Last page |
-| `/pdfosc/presentation` | Enter presentation |
-| `/pdfosc/exitpresentation` | Leave presentation |
-| `/pdfosc/version` | The app replies with its version string |
+| `/pdfosc/presentation` | Enter presentation, if a PDF is open. Does nothing if a show is running; resends state (`current, total, 3`) |
+| `/pdfosc/exitpresentation` | Leave presentation. With no show running, resends the reset (`0, 0, 1`) |
+| `/pdfosc/version` | The app replies `/pdfosc/version <string>` to the sender's address and port, not to the output target |
+
+`/pdfosc/exitpresentation` is the only OSC command that ends a show. There is no `/pdfosc/goto`: a typed page jump is keyboard only.
 
 ### Feedback
 
-Sent while presenting. At rest the values are current 0, total 0, state `1`. UDP can drop packets. They leave the app in order.
+Sent to the output target, default `127.0.0.1:55551`. UDP can drop packets. They leave the app in order.
 
 | Address | Value |
 |---------|--------|
-| `/pdfosc/current` | Current page |
-| `/pdfosc/total` | Page count |
-| `/pdfosc/state` | `1` idle, `3` presentation |
+| `/pdfosc/current` | Current page (integer) |
+| `/pdfosc/total` | Page count (integer) |
+| `/pdfosc/state` | `1` idle, `2` test, `3` presentation. `0` is never sent |
+
+| When | Sent |
+|------|------|
+| **Enter presentation** | current, total, `3` |
+| **Page change during a show** | current only |
+| **Exit, a failed open, app start and app exit** | `0`, `0`, `1` |
+| **PDF opened, OSC settings closed** | The real state: `0`, `0`, `1` at rest, current, total, `3` during a show |
+| **Test** | `99`, `99`, `2` |
 
 ---
 
 ## Configuration
 
-**Config** stays open while you change a row.
+**Config** stays open while you change Theme, Mode or Cue.
 
 | Row | What it does |
 |-----|----------------|
 | **Theme: Dark** or **Theme: Light** | The theme that is on. Click to flip. With no settings file the theme is light |
 | **Mode** | **Operator** or **Presenter**. Operator is the window with the controls. Presenter, with a second monitor, shows the current page and the next page |
 | **Cue** | Under Operator. See Presentation above |
-| **Purge Data → Clear this data** | Deletes the saved hidden-page data for the open file |
+| **Clear Data → Clear this data** | Deletes the saved hidden-page data for the open file |
 | **Clear All Data** | Deletes it for every opened file, including this one. The Hide Pages switch stays as it is |
 
-The lists are in `hidden-pages.json`, next to `config.json`, in the OS config directory for `com.pdfosc.pdfosc`, outside the app. Replacing the app leaves that file in place.
+The lists are in `hidden-pages.json`, next to `config.json`, keyed by the PDF's path. A file not opened for 180 days is dropped from the list. Replacing the app leaves the folder in place:
+
+| OS | Folder |
+|----|--------|
+| macOS | `~/Library/Application Support/com.pdfosc.pdfosc` |
+| Windows | `%APPDATA%\pdfosc\pdfosc\config` |
+| Linux | `~/.config/pdfosc` |
 
 ### OSC settings
 
-**Config → OSC…**
+**Config → OSC…** opens **OSC Settings**.
 
 | Setting | What it does |
 |---------|----------------|
-| **Target IP** | Where feedback goes (IPv4). Default `127.0.0.1`. An unreadable address falls back to loopback |
-| **Output port** | Feedback destination. Default `55551` |
-| **Listen port** | UDP port for commands. Default `55550`. On a first run, if the chosen port is busy, the app tries **55550–55560** |
-| **Test** | Sends current `99`, total `99`, state `3`, so you can see the receiver move |
+| **IP Address** (Output Settings) | Where feedback goes (IPv4). Default `127.0.0.1`. Empty means `127.0.0.1`. An address that is not four decimal numbers turns feedback off until you fix it here; it never becomes `127.0.0.1` |
+| **Output Port** | Feedback destination. Default `55551` |
+| **Listen Port** | UDP port for commands. Default `55550`. On a first run (no `config.json`), if `55550` is busy, the app tries **55550–55560**, skipping the output port |
+| **Test** | Sends current `99`, total `99`, state `2`, so you can see the receiver move |
 | **Save** | Applies the new settings only after the new listen port is actually bound. If the bind fails, the previous listener and the previous settings stay |
 
 The listen port must be non-zero and different from the output port.
@@ -160,18 +187,18 @@ The listen port must be non-zero and different from the output port.
 
 ## Check Update and About
 
-**Help → Check Update** asks GitHub for the Latest release and compares it with this build. It does not run at startup, and it does not run during a presentation. It does not download and it does not install.
+**Help → Check Update** asks GitHub for the Latest release and compares it with this build. It does not run at startup, and it does not run during a presentation. It links to the release page; the page opens when you click the link. It does not download and it does not install.
 
 | Notice | Meaning |
 |--------|---------|
 | **Checking** | The request is in flight |
 | **Up to date** | Latest is this version or older. The notice hides itself after a few seconds |
 | **A newer tag** | Shown as a link to the release page. The notice stays until you dismiss it |
-| **Failed** | The network fails, the body cannot be read, or the Latest tag is not a version number (`3.0.1` or `v3.0.1`). A pre-release suffix is ignored (`v3.0.1-beta` counts as `3.0.1`) |
+| **Failed** | The network fails, the body cannot be read, the Latest tag is not a version number (`3.1.0` or `v3.1.0`), or a newer tag has no release page |
 
-Until the public Latest is a `v3.x.y` tag of this app, the result is Failed. A version 1 tag is not offered as an update.
+Versions compare as SemVer, and a pre-release suffix counts: it ranks below its release. For a 3.0.2 build, `v3.0.2-rc.1` is Up to date and `v3.0.3-beta` is an update. A readable version 1 tag is Up to date. A release page outside this repository is replaced by this repository's releases page.
 
-**Help → About PDFOSC** exists on Windows and shows the version plus the build id. On macOS that text is in the system About menu.
+The version and the build id are in the Help window (**H**), **Support → About**, on every OS. **Help → About PDFOSC** shows them too, with links to chilibytes.com and the GitHub repository.
 
 ---
 
@@ -180,7 +207,7 @@ Until the public Latest is a `v3.x.y` tag of this app, the result is Failed. A v
 ### Application
 
 **PDFOSC will not start**  
-Use a build for your machine (macOS universal, Windows x64). Check that the OS is in the range above.
+Use a build for your machine (macOS universal, Windows x64, Linux x64). Check that the OS is in the range above, and update the graphics driver. On Linux, keep `libpdfium.so` in the same folder as `pdfosc`.
 
 **A PDF will not open**  
 Try another viewer, and check that you can read the file. Remove a password. The message is “Password-protected PDF: remove the protection before using it.” Copy the file onto a local disk. Names that start with `._` are skipped on purpose.
@@ -191,26 +218,29 @@ The page is drawn on the interface thread. After that page is on screen, the nei
 ### OSC
 
 **OSC commands do nothing**  
-Open **Config → OSC…** and confirm the listen port. Confirm the firewall, and that the controller is aimed at this machine. A release value (`0` or `false`) is ignored.
+Open **Config → OSC…** and confirm the Listen Port. Confirm the firewall, and that the controller is aimed at this machine. A release value (`0`, a negative number or `false`) is ignored.
 
 **There is no feedback**  
-Feedback for the live page is sent in presentation (`state` 3). Press **Test**. It sends `99 / 99 / 3`. Check the target IP and the output port.
+Feedback for the live page is sent in presentation (`state` 3). Press **Test**. It sends `99 / 99 / 2`. Check the IP Address and the Output Port.
+
+**Companion module 1.0.4 (the version Companion ships today) with PDFOSC 3.1.0**  
+The OSC Test shows 99/99 but the green Test light stays off. On a 99-page PDF, or a show started on page 99, use Exit Presentation Mode: Toggle cannot end that show. A later module version fixes both.
 
 ### Presentation
 
 **The projector is missing or on the wrong screen**  
-The app looks for a display that is not the primary one. One monitor uses fullscreen on the main window instead. On Windows, two monitors with different scaling can still place the projector window badly: reconnect the display or restart the app.
+The app looks for a display that is not the primary one. A mirrored display does not count. One monitor uses fullscreen on the main window instead. On Windows, two monitors with different scaling can still place the projector window badly: reconnect the display or restart the app.
 
 **You cannot leave presentation**  
-**Esc** on the main window or on the projector. **P** in single-screen mode. OSC `/pdfosc/exitpresentation`.
+**Esc**, **P** or **Ctrl/Cmd+L**, on the main window or on the projector. OSC `/pdfosc/exitpresentation`.
 
 ---
 
 ## Getting help
 
-- **[Repository](https://github.com/chilibytesdotcom/pdfosc)** — this program
+- **[Repository](https://github.com/chilibytesdotcom/pdfosc)** — this program (also **Help → Documentation**)
 - **[Releases](https://github.com/chilibytesdotcom/pdfosc/releases)** — downloads
-- **[Issues](https://github.com/chilibytesdotcom/pdfosc/issues)** — bugs and requests
+- **[Issues](https://github.com/chilibytesdotcom/pdfosc/issues)** — bugs and requests (also **Help → Issues**)
 
 Before opening an issue: read this guide, note the OS and the PDFOSC version, write the steps that show the problem, and try another PDF to see whether the file is the cause.
 
@@ -218,7 +248,7 @@ Before opening an issue: read this guide, note the OS and the PDFOSC version, wr
 
 ## Version information
 
-This guide describes **PDFOSC 3.0.0**.
+This guide describes **PDFOSC 3.1.0**.
 Version 1.0.0 was the Electron and PDF.js release. Its OSC addresses are still the ones in this guide.
 
 For the latest builds, visit the [repository](https://github.com/chilibytesdotcom/pdfosc) and [Releases](https://github.com/chilibytesdotcom/pdfosc/releases).
